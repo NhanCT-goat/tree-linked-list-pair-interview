@@ -28,6 +28,47 @@ public class RedQ2 {
      * @return "list" if the list has a bigger average, "tree" if the tree has a bigger average
      */
     public static String biggerAverage(ListNode head, TreeNode root) {
-        return null;
+        if (head == null || root == null) {
+            return null;
+        }
+        double listAverage = getAverage(head);
+        double treeAverage = average(root);
+        if (listAverage > treeAverage) {
+            return "list";
+        } else {    
+            return "tree";
+        }
     }
+    private static double getAverage(ListNode head) {       
+        if (head == null) {
+            return 0;
+        }
+        int sum = 0; 
+        int count = 0;
+        ListNode current = head;
+        while (current != null) {
+            sum += current.data;
+            count++;
+            current = current.next;
+        }
+        return (double) sum / count;
+    }        
+  public static long sum(TreeNode root) {
+        if (root == null) return 0;
+        return root.data + sum(root.left) + sum(root.right);
+    }
+
+    // Đếm tổng số node
+    public static int count(TreeNode root) {
+        if (root == null) return 0;
+        return 1 + count(root.left) + count(root.right);
+    }
+
+    // Tính trung bình toàn cây
+    public static double average(TreeNode root) {
+        int totalNodes = count(root);
+        if (totalNodes == 0) return 0.0;
+        return (double) sum(root) / totalNodes;
+    } 
+
 }
